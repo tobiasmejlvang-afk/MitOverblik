@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#00b8ff" />
+  <meta name="description" content="Mit Overblik – personlig økonomi, arbejdsregistrering og lønoverblik." />
+  <title>Mit Overblik</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Spring til indhold</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Hovednavigation">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="" class="brand-icon" />
+        <div class="brand-copy">
+          <strong><span>Mit</span> Overblik</strong>
+          <small>Ét overblik. Fuld kontrol.</small>
+        </div>
+      </div>
+
+      <nav id="nav" class="nav"></nav>
+
+      <div class="sidebar-footer">
+        <button class="profile-card" id="quickBackupBtn" type="button" title="Eksportér sikkerhedskopi">
+          <span class="avatar">TO</span>
+          <span><strong>Personligt område</strong><small>Data gemmes på enheden</small></span>
+          <span class="status-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="content-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Åbn menu">☰</button>
+          <div>
+            <p class="eyebrow" id="pageEyebrow">MIT OVERBLIK</p>
+            <h1 id="pageTitle">Overblik</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="searchBtn" type="button" aria-label="Søg i appen" title="Søg">⌕</button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="Skift lyst eller mørkt tema" title="Skift tema">◐</button>
+          <button class="primary-btn compact" id="globalAddBtn" type="button"><span>＋</span> Tilføj</button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <div id="page" class="page"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <dialog id="modal" class="modal">
+    <form method="dialog" class="modal-card" id="modalForm">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow" id="modalEyebrow">OPRET</p>
+          <h2 id="modalTitle">Ny post</h2>
+        </div>
+        <button class="icon-btn" value="cancel" type="submit" aria-label="Luk dialog">✕</button>
+      </header>
+      <div class="modal-body" id="modalBody"></div>
+      <footer class="modal-footer">
+        <button class="secondary-btn" value="cancel" type="submit">Annuller</button>
+        <button class="primary-btn" id="modalSaveBtn" value="default" type="submit">Gem</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="modal confirm-modal">
+    <form method="dialog" class="modal-card">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">BEKRÆFT</p>
+          <h2 id="confirmTitle">Er du sikker?</h2>
+        </div>
+      </header>
+      <div class="modal-body"><p id="confirmText"></p></div>
+      <footer class="modal-footer">
+        <button class="secondary-btn" value="cancel">Annuller</button>
+        <button class="danger-btn" value="confirm">Slet</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <input id="importInput" type="file" accept="application/json" hidden />
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

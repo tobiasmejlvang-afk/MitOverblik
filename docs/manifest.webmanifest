@@ -1,0 +1,19 @@
+{
+  "name": "Mit Overblik",
+  "short_name": "Mit Overblik",
+  "description": "Personligt overblik over økonomi, arbejde, timer og løn.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b13",
+  "theme_color": "#00b8ff",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
